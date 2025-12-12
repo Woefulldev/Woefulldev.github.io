@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fórmula General para Sistemas de Congruencias Lineales</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h3 {
+            color: #3498db;
+            margin-top: 25px;
+        }
+        
+        h4 {
+            color: #2980b9;
+            margin-top: 20px;
+        }
+        
+        .formula-container {
+            background-color: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            overflow-x: auto;
+        }
+        
+        .formula {
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .formula-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .def-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .def-item {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        .def-term {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .note {
+            background-color: #fffde7;
+            border-left: 4px solid #ffd600;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .note-title {
+            font-weight: bold;
+            color: #f57c00;
+            margin-bottom: 5px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .explanation {
+            margin-bottom: 20px;
+        }
+        
+        .deduction-container {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .deduction-title {
+            color: #0369a1;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .proof-container {
+            background-color: #f8f5ff;
+            border: 1px solid #d9c6f4;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .proof-title {
+            color: #5b21b6;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .interpretation-container {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .interpretation-title {
+            color: #166534;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .indent {
+            margin-left: 20px;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            .formula-container {
+                padding: 15px;
+            }
+            
+            .formula {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fórmula General para Sistemas de Congruencias Lineales</h1>
+        
+        <div class="explanation">
+            <p>En teoría de números, un sistema de congruencias lineales consiste en encontrar un entero \(x\) que satisfaga simultáneamente varias congruencias de la forma \(x \equiv a_i \pmod{m_i}\).</p>
+            <p>Cuando el sistema es compatible (tiene solución), existe una fórmula general que permite expresar la solución del sistema de manera compacta.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Formulación Completamente Condensada</h2>
+            <p>Dado un sistema compatible de \(n\) congruencias lineales:</p>
+            
+            <div class="formula-container">
+                <div class="formula-title">Sistema de Congruencias</div>
+                <div class="formula">\[x \equiv a_i \pmod{m_i} \quad (i = 1, \dots, n)\]</div>
+            </div>
+            
+            <p>Su solución general viene dada por:</p>
+            
+            <div class="formula-container">
+                <div class="formula-title">Fórmula General Condensada</div>
+                <div class="formula">\[x \equiv \sum_{i=1}^{n} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{n} (1 - v_j) \right) \pmod{M_n}\]</div>
+                <div class="formula">\[\text{con } v_1 := 1\]</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Formulación Expandida (Equivalente)</h2>
+            <p>La misma solución puede expresarse de forma expandida como:</p>
+            
+            <div class="formula-container">
+                <div class="formula-title">Fórmula General Expandida</div>
+                <div class="formula">\[x \equiv a_1 \prod_{j=2}^{n} (1 - v_j) \; + \; \sum_{i=2}^{n-1} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{n} (1 - v_j) \right) \; + \; a_n v_n \pmod{M_n}\]</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Definiciones de los Términos y Variables Auxiliares</h2>
+            
+            <h3>Datos del Sistema</h3>
+            <div class="def-list">
+                <div class="def-item">
+                    <span class="def-term">\(n\):</span> Número total de congruencias.
+                </div>
+                <div class="def-item">
+                    <span class="def-term">\(a_i\):</span> Residuo de la \(i\)-ésima congruencia.
+                </div>
+                <div class="def-item">
+                    <span class="def-term">\(m_i\):</span> Módulo de la \(i\)-ésima congruencia.
+                </div>
+            </div>
+            
+            <h3>Módulo de la Solución</h3>
+            <div class="def-list">
+                <div class="def-item">
+                    <span class="def-term">\(M_n\):</span> Mínimo común múltiplo final. Se define recursivamente como \(M_k = \operatorname{lcm}(M_{k-1}, m_k)\) para \(k \geq 2\), con \(M_1 = m_1\).
+                </div>
+            </div>
+            
+            <h3>Operadores de Mezcla (\(v_k\))</h3>
+            <div class="def-list">
+                <div class="def-item">
+                    <span class="def-term">Para \(k \geq 2\):</span> El operador \(v_k\) se define como \(v_k = \frac{M_{k-1}}{d_k} \cdot u_k\).
+                </div>
+                <div class="def-item">
+                    <span class="def-term">\(d_k\):</span> Máximo común divisor, \(d_k = \gcd(M_{k-1}, m_k)\).
+                </div>
+                <div class="def-item">
+                    <span class="def-term">\(u_k\):</span> Inverso modular del factor \(\frac{M_{k-1}}{d_k}\) módulo \(\frac{m_k}{d_k}\), es decir, el entero que satisface:
+                    \[\frac{M_{k-1}}{d_k} \cdot u_k \equiv 1 \pmod{\frac{m_k}{d_k}}\]
+                </div>
+            </div>
+            
+            <h3>Símbolos Matemáticos</h3>
+            <div class="def-list">
+                <div class="def-item">
+                    <span class="def-term">\(\displaystyle\sum\):</span> Sumatoria.
+                </div>
+                <div class="def-item">
+                    <span class="def-term">\(\displaystyle\prod\):</span> Productoria. Por convención, un producto vacío es igual a 1.
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Deducción Paso a Paso y Demostración por Inducción</h2>
+            
+            <div class="deduction-container">
+                <div class="deduction-title">1. Proceso de Descubrimiento del Patrón</div>
+                
+                <h4>Caso n = 1</h4>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv a_1 \pmod{m_1}\]</div>
+                </div>
+                <p>Solución: \(x \equiv a_1 \pmod{m_1}\). Observación: La solución depende linealmente de \(a_1\) con coeficiente 1. Definimos \(M_1 = m_1\).</p>
+                
+                <h4>Caso n = 2</h4>
+                <div class="formula-container">
+                    <div class="formula">\[\begin{cases} x \equiv a_1 \pmod{m_1} \\ x \equiv a_2 \pmod{m_2} \end{cases}\]</div>
+                </div>
+                <p>Se busca \(x = a_1 + m_1 t\) que satisfaga la segunda congruencia:</p>
+                <div class="formula-container">
+                    <div class="formula">\[a_1 + m_1 t \equiv a_2 \pmod{m_2}\]</div>
+                </div>
+                <p>Sea \(d_2 = \gcd(m_1, m_2)\). Por compatibilidad, \(a_1 \equiv a_2 \pmod{d_2}\). Dividiendo:</p>
+                <div class="formula-container">
+                    <div class="formula">\[\frac{m_1}{d_2} t \equiv \frac{a_2 - a_1}{d_2} \pmod{\frac{m_2}{d_2}}\]</div>
+                </div>
+                <p>Como \(\frac{m_1}{d_2}\) y \(\frac{m_2}{d_2}\) son coprimos, existe un inverso \(u_2\) tal que:</p>
+                <div class="formula-container">
+                    <div class="formula">\[\frac{m_1}{d_2} u_2 \equiv 1 \pmod{\frac{m_2}{d_2}}\]</div>
+                </div>
+                <p>Entonces:</p>
+                <div class="formula-container">
+                    <div class="formula">\[t \equiv u_2 \cdot \frac{a_2 - a_1}{d_2} \pmod{\frac{m_2}{d_2}}\]</div>
+                </div>
+                <p>Obtenemos:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv a_1 + m_1 \cdot u_2 \cdot \frac{a_2 - a_1}{d_2} \pmod{M_2}\]</div>
+                </div>
+                <p>donde \(M_2 = \operatorname{lcm}(m_1, m_2) = \frac{m_1 m_2}{d_2}\).</p>
+                <p>Definimos \(v_2 = \frac{m_1}{d_2} \cdot u_2\). Entonces:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv a_1 + v_2 (a_2 - a_1) \equiv (1 - v_2) a_1 + v_2 a_2 \pmod{M_2}\]</div>
+                </div>
+                <p><strong>Patrón observado:</strong> La solución es una combinación lineal de \(a_1\) y \(a_2\) con coeficientes \((1 - v_2)\) y \(v_2\).</p>
+                
+                <h4>Caso n = 3</h4>
+                <div class="formula-container">
+                    <div class="formula">\[\begin{cases} x \equiv a_1 \pmod{m_1} \\ x \equiv a_2 \pmod{m_2} \\ x \equiv a_3 \pmod{m_3} \end{cases}\]</div>
+                </div>
+                <p><strong>Paso 1:</strong> Combinamos las dos primeras como ya sabemos:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv (1 - v_2) a_1 + v_2 a_2 \pmod{M_2}\]</div>
+                </div>
+                <p>donde \(M_2 = \operatorname{lcm}(m_1, m_2)\).</p>
+                
+                <p><strong>Paso 2:</strong> Combinamos este resultado con la tercera congruencia. Buscamos \(x = A_2 + M_2 t\) con \(A_2 = (1 - v_2) a_1 + v_2 a_2\), tal que:</p>
+                <div class="formula-container">
+                    <div class="formula">\[A_2 + M_2 t \equiv a_3 \pmod{m_3}\]</div>
+                </div>
+                <p>Sea \(d_3 = \gcd(M_2, m_3)\). Procediendo análogamente, definimos \(u_3\) y \(v_3 = \frac{M_2}{d_3} \cdot u_3\). Obtenemos:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv (1 - v_3) A_2 + v_3 a_3 \pmod{M_3}\]</div>
+                </div>
+                <p>con \(M_3 = \operatorname{lcm}(M_2, m_3)\). Sustituyendo \(A_2\):</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv (1 - v_3)\left[ (1 - v_2) a_1 + v_2 a_2 \right] + v_3 a_3 \pmod{M_3}\]</div>
+                    <div class="formula">\[x \equiv (1 - v_3)(1 - v_2) a_1 + (1 - v_3) v_2 a_2 + v_3 a_3 \pmod{M_3}\]</div>
+                </div>
+                <p><strong>Patrón observado:</strong></p>
+                <ul>
+                    <li>El coeficiente de \(a_1\) es el producto de todos los \((1 - v_j)\) desde \(j=2\) hasta \(j=3\): \(\prod_{j=2}^{3} (1 - v_j)\).</li>
+                    <li>El coeficiente de \(a_2\) es \(v_2\) multiplicado por \(\prod_{j=3}^{3} (1 - v_j) = (1 - v_3)\).</li>
+                    <li>El coeficiente de \(a_3\) es \(v_3\).</li>
+                </ul>
+            </div>
+            
+            <div class="deduction-container">
+                <div class="deduction-title">2. Conjetura del Patrón General</div>
+                <p>Basándonos en los casos n=1, n=2 y n=3, conjeturamos que para un sistema de \(n\) congruencias compatibles, la solución general puede escribirse como:</p>
+                
+                <div class="formula-container">
+                    <div class="formula-title">Formulación Completamente Condensada</div>
+                    <div class="formula">\[x \equiv \sum_{i=1}^{n} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{n} (1 - v_j) \right) \pmod{M_n}\]</div>
+                    <div class="formula">\[\text{con } v_1 := 1\]</div>
+                </div>
+                
+                <p>Donde para \(k \geq 2\):</p>
+                <ul>
+                    <li>\(M_1 = m_1\), y para \(k \geq 2\): \(M_k = \operatorname{lcm}(M_{k-1}, m_k)\)</li>
+                    <li>\(d_k = \gcd(M_{k-1}, m_k)\)</li>
+                    <li>\(u_k\) es el inverso modular que satisface \(\frac{M_{k-1}}{d_k} \cdot u_k \equiv 1 \pmod{\frac{m_k}{d_k}}\)</li>
+                    <li>\(v_k = \frac{M_{k-1}}{d_k} \cdot u_k\)</li>
+                </ul>
+            </div>
+            
+            <div class="proof-container">
+                <div class="proof-title">3. Demostración por Inducción</div>
+                
+                <p><strong>Caso base (n=1):</strong> Por definición, \(v_1 = 1\). La fórmula se reduce a \(x \equiv a_1 \cdot 1 \cdot 1 \equiv a_1 \pmod{m_1}\), que es correcto. Además, \(M_1 = m_1\).</p>
+                
+                <p><strong>Hipótesis inductiva:</strong> Supongamos que la fórmula es válida para un sistema de \(k-1\) congruencias (\(k \geq 2\)). Es decir, después de combinar las primeras \(k-1\) congruencias, obtenemos una solución:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv A_{k-1} \pmod{M_{k-1}}\]</div>
+                </div>
+                <p>donde</p>
+                <div class="formula-container">
+                    <div class="formula">\[A_{k-1} = \sum_{i=1}^{k-1} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{k-1} (1 - v_j) \right)\]</div>
+                </div>
+                <p>y \(M_{k-1}\) se define recursivamente como se describió.</p>
+                
+                <p><strong>Paso inductivo:</strong> Consideramos el sistema de \(k\) congruencias. Por la hipótesis, las primeras \(k-1\) ya están combinadas en la congruencia \(x \equiv A_{k-1} \pmod{M_{k-1}}\). Ahora combinamos esta con la \(k\)-ésima congruencia \(x \equiv a_k \pmod{m_k}\) utilizando el método para dos congruencias (caso n=2).</p>
+                
+                <p>Aplicamos el caso base de dos congruencias con:</p>
+                <ul>
+                    <li>\(A = A_{k-1}\), \(M = M_{k-1}\)</li>
+                    <li>\(a = a_k\), \(m = m_k\)</li>
+                </ul>
+                
+                <p>Definimos \(d_k = \gcd(M_{k-1}, m_k)\), encontramos \(u_k\) tal que \(\frac{M_{k-1}}{d_k} \cdot u_k \equiv 1 \pmod{\frac{m_k}{d_k}}\), y definimos \(v_k = \frac{M_{k-1}}{d_k} \cdot u_k\). La solución combinada es:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv (1 - v_k) A_{k-1} + v_k a_k \pmod{M_k}\]</div>
+                </div>
+                <p>donde \(M_k = \operatorname{lcm}(M_{k-1}, m_k) = \frac{M_{k-1} m_k}{d_k}\).</p>
+                
+                <p>Sustituyendo la expresión de \(A_{k-1}\) de la hipótesis inductiva:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv (1 - v_k) \left[ \sum_{i=1}^{k-1} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{k-1} (1 - v_j) \right) \right] + v_k a_k \pmod{M_k}\]</div>
+                </div>
+                
+                <p>Distribuyendo \((1 - v_k)\) en la sumatoria:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv \sum_{i=1}^{k-1} \left( a_i \cdot v_i \cdot (1 - v_k) \cdot \prod_{j=i+1}^{k-1} (1 - v_j) \right) + a_k \cdot v_k \pmod{M_k}\]</div>
+                </div>
+                
+                <p>Observamos que \((1 - v_k) \cdot \prod_{j=i+1}^{k-1} (1 - v_j) = \prod_{j=i+1}^{k} (1 - v_j)\). Además, el término \(a_k \cdot v_k\) puede escribirse como \(a_k \cdot v_k \cdot \prod_{j=k+1}^{k} (1 - v_j)\), donde el producto vacío (para \(j > k\)) se define como 1.</p>
+                
+                <p>Por lo tanto:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv \sum_{i=1}^{k-1} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{k} (1 - v_j) \right) + a_k \cdot v_k \cdot \prod_{j=k+1}^{k} (1 - v_j) \pmod{M_k}\]</div>
+                </div>
+                
+                <p>Esta última expresión es precisamente:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv \sum_{i=1}^{k} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{k} (1 - v_j) \right) \pmod{M_k}\]</div>
+                </div>
+                <p>que es la fórmula condensada para \(n = k\). Esto completa el paso inductivo.</p>
+                
+                <p><strong>Conclusión:</strong> Por el principio de inducción matemática, la fórmula es válida para todo \(n \geq 1\).</p>
+            </div>
+            
+            <div class="deduction-container">
+                <div class="deduction-title">4. Obtención de la Formulación Expandida</div>
+                <p>De la fórmula condensada, separamos los términos:</p>
+                <ul>
+                    <li>Para \(i = 1\): \(a_1 \cdot v_1 \cdot \prod_{j=2}^{n} (1 - v_j) = a_1 \prod_{j=2}^{n} (1 - v_j)\) (pues \(v_1 = 1\))</li>
+                    <li>Para \(2 \leq i \leq n-1\): \(a_i \cdot v_i \cdot \prod_{j=i+1}^{n} (1 - v_j)\)</li>
+                    <li>Para \(i = n\): \(a_n \cdot v_n \cdot \underbrace{\prod_{j=n+1}^{n} (1 - v_j)}_{\text{producto vacío} = 1} = a_n v_n\)</li>
+                </ul>
+                
+                <p>Sumando estos componentes se obtiene la formulación expandida:</p>
+                <div class="formula-container">
+                    <div class="formula">\[x \equiv a_1 \prod_{j=2}^{n} (1 - v_j) \; + \; \sum_{i=2}^{n-1} \left( a_i \cdot v_i \cdot \prod_{j=i+1}^{n} (1 - v_j) \right) \; + \; a_n v_n \pmod{M_n}\]</div>
+                </div>
+                
+                <p>Ambas formulaciones son equivalentes y constituyen una representación algebraica cerrada del resultado del proceso iterativo estándar de resolución de sistemas de congruencias lineales.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Interpretación Matemática de la Fórmula de Congruencias</h2>
+            
+            <div class="interpretation-container">
+                <div class="interpretation-title">El Problema en la Recta Numérica</div>
+                <p>Resolver un sistema de congruencias equivale a encontrar, en la recta numérica de los enteros, todos los puntos que yacen simultáneamente sobre múltiples progresiones aritméticas. Cada congruencia \(x \equiv a_i \pmod{m_i}\) define uno de estos conjuntos infinitos y periódicos. El problema se reduce a dos tareas:</p>
+                
+                <ol>
+                    <li><strong>Encontrar el "paso" o período común:</strong> Este es el mínimo común múltiplo \(M_n = [m_1, m_2, ..., m_n]\). Todas las soluciones difieren en múltiplos de \(M_n\), formando una nueva progresión aritmética de período \(M_n\).</li>
+                    <li><strong>Encontrar un "punto de partida":</strong> Un entero específico \(x_0\) (único módulo \(M_n\)) que pertenezca a la intersección de todas las progresiones. A partir de él, sumando o restando \(M_n\), se generan todas las soluciones.</li>
+                </ol>
+                
+                <p>La fórmula presentada proporciona de manera explícita y constructiva este punto de partida fundamental.</p>
+                
+                <div class="formula-container">
+                    <div class="formula-title">La Fórmula como Combinación Lineal del Punto de Partida</div>
+                    <div class="formula">\[x \equiv \sum_{i=1}^{n} c_i a_i \pmod{M_n}\]</div>
+                </div>
+                
+                <p>identifica al punto de partida \(x_0\) (módulo \(M_n\)) con una combinación lineal precisa de los residuos dados. Los coeficientes \(c_i\) no son arbitrarios; son el resultado de codificar algebraicamente todas las condiciones de compatibilidad y superposición de las progresiones aritméticas originales.</p>
+                
+                <h4>¿Cómo Logra Esto la Fórmula?</h4>
+                <p>La clave reside en la definición de los operadores de mezcla \(v_k\). Cada \(v_k\) contiene la información necesaria para ajustar o "doblarse" a la nueva condición modular sin violar las anteriores. En la analogía de la recta, imagina que cada nueva congruencia obliga a una recalibración del candidato a punto de partida que se tenía hasta ese momento. El valor \(v_k\) cuantifica exactamente ese ajuste.</p>
+                
+                <p>La estructura final \(c_i = v_i \prod_{j>i} (1 - v_j)\) muestra que la contribución final de cada residuo \(a_i\) al punto de partida \(x_0\) es:</p>
+                
+                <ol>
+                    <li><strong>Activada por su propio operador \(v_i\)</strong> en el paso en que se incorpora.</li>
+                    <li><strong>Modulada sucesivamente</strong> por cada ajuste \((1 - v_j)\) requerido por las congruencias posteriores (\(j>i\)).</li>
+                </ol>
+                
+                <div class="formula-container">
+                    <div class="formula-title">El Mínimo Común Múltiplo como Período Natural</div>
+                    <div class="formula">\[M_n = \operatorname{lcm}(m_1, m_2, \dots, m_n)\]</div>
+                </div>
+                
+                <p>El módulo \(M_n\) que aparece en la fórmula es precisamente el mínimo común múltiplo de todos los \(m_i\). Su presencia como módulo final confirma que:</p>
+                
+                <ul>
+                    <li>\(M_n\) es el período de la solución combinada. Si \(x_0\) es una solución, entonces \(x_0 + kM_n\) también lo es para cualquier entero \(k\).</li>
+                    <li>La unicidad del punto de partida es módulo \(M_n\). La fórmula no produce un único entero, sino al representante canónico de la clase de equivalencia que contiene a todas las soluciones. Esta clase es el conjunto \(\{x_0 + kM_n : k \in \mathbb{Z}\}\).</li>
+                </ul>
+                
+                <h4>Conclusión Sintética</h4>
+                <p>La fórmula condensa el proceso de intersección de progresiones aritméticas en una expresión algebraica cerrada. En lugar de realizar una búsqueda iterativa, calcula directamente el punto de partida de la nueva progresión (solución) como una combinación lineal de los puntos de partida de las progresiones originales (los residuos \(a_i\)). Los coeficientes de esta combinación, determinados por los operadores \(v_k\), encapsulan la historia completa de interacciones y ajustes modulares, y el módulo \(M_n\) revela el período fundamental del sistema unificado.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Condición Necesaria de Compatibilidad</h2>
+            
+            <div class="note">
+                <div class="note-title">Teorema de Compatibilidad</div>
+                <p>El sistema tiene solución si y solo si \(a_i \equiv a_j \pmod{\gcd(m_i, m_j)}\) para todo par \(i, j\).</p>
+            </div>
+            
+            <p>Esta condición asegura que no existan contradicciones entre las diferentes congruencias del sistema. En particular, cuando los módulos son primos entre sí dos a dos (es decir, \(\gcd(m_i, m_j) = 1\) para todo \(i \neq j\)), esta condición se satisface automáticamente.</p>
+            
+            <div class="formula-container">
+                <div class="formula-title">Condición General de Compatibilidad</div>
+                <div class="formula">\[\forall i,j \in \{1, \dots, n\}: \quad a_i \equiv a_j \pmod{\gcd(m_i, m_j)}\]</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Ejemplo de Aplicación</h2>
+            <p>Consideremos el sistema de congruencias:</p>
+            
+            <div class="formula-container">
+                <div class="formula">\[
+                \begin{cases}
+                x \equiv 2 \pmod{3} \\
+                x \equiv 3 \pmod{5} \\
+                x \equiv 2 \pmod{7}
+                \end{cases}
+                \]</div>
+            </div>
+            
+            <p>En este caso:</p>
+            <ul>
+                <li>\(n = 3\), \(a_1 = 2\), \(a_2 = 3\), \(a_3 = 2\)</li>
+                <li>\(m_1 = 3\), \(m_2 = 5\), \(m_3 = 7\)</li>
+                <li>Como los módulos son primos entre sí, la condición de compatibilidad se satisface</li>
+                <li>\(M_1 = 3\), \(M_2 = \operatorname{lcm}(3, 5) = 15\), \(M_3 = \operatorname{lcm}(15, 7) = 105\)</li>
+            </ul>
+            
+            <p>La solución general es \(x \equiv 23 \pmod{105}\), que puede obtenerse aplicando la fórmula general.</p>
+        </div>
+        
+        <div class="footer">
+            <p>Fórmula General para Sistemas de Congruencias Lineales</p>
+            <p>Teoría de Números - Matemáticas Discretas</p>
+            <p>Las fórmulas se renderizan utilizando MathJax v3</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuración de MathJax
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+</body>
+</html>
